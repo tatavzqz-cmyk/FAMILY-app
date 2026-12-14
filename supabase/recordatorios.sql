@@ -6,7 +6,7 @@ select cron.schedule(
   'caseritos-recordatorios',
   '*/5 * * * *',
   $$ select net.http_post(
-       url := 'https://kstsvevrotxovdkhezoh.supabase.co/functions/v1/recordatorios',
+       url := 'https://kstsvevrotxovdkhezoh.supabase.co/functions/v1/smart-processor',
        headers := '{"Content-Type":"application/json"}'::jsonb,
        body := '{}'::jsonb
      ) $$
