@@ -1,9 +1,9 @@
 // Supabase Edge Function "recordatorios": cada 5 minutos manda los avisos que tocan.
-import webpush from "npm:web-push@3.6.7";
+let webpush: any;
 import { createClient } from "npm:@supabase/supabase-js@2.119.1";
 
-const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
-webpush.setVapidDetails("https://tatavzqz-cmyk.github.io/FAMILY-app/", Deno.env.get("VAPID_PUBLIC")!, Deno.env.get("VAPID_PRIVATE")!);
+const env = (k: string) => (Deno.env.get(k) || "").trim();
+const sb = createClient(env("SUPABASE_URL"), env("SUPABASE_SERVICE_ROLE_KEY"));
 
 const OFFSET_H = -3; // Mendoza (UTC-3)
 const WINDOW_MIN = 30; // si el cron se atrasa, igual avisa dentro de esta ventana
@@ -16,6 +16,16 @@ function weekAB(now: Date) {
 }
 
 Deno.serve(async () => {
+  try {
+    webpush = webpush || (await import("npm:web-push@3.6.7")).default;
+    webpush.setVapidDetails("https://tatavzqz-cmyk.github.io/FAMILY-app/", env("VAPID_PUBLIC"), env("VAPID_PRIVATE"));
+    return await run();
+  } catch (e: any) {
+    return new Response(JSON.stringify({ ok: false, error: String(e?.message || e), faltan: ["VAPID_PUBLIC", "VAPID_PRIVATE"].filter(k => !env(k)) }), { status: 200, headers: { "content-type": "application/json" } });
+  }
+});
+
+async function run() {
   const now = new Date(Date.now() + OFFSET_H * 3600e3); // hora local en campos UTC
   const ymd = now.toISOString().slice(0, 10), dow = now.getUTCDay(), mins = now.getUTCHours() * 60 + now.getUTCMinutes(), wk = weekAB(now);
   const get = async (q: string) => { const { data, error } = await sb.from("docs").select("path,data").like("path", q); if (error) throw error; return data ?? []; };
@@ -46,4 +56,4 @@ Deno.serve(async () => {
     }
   }
   return new Response(JSON.stringify({ ok: true, sent }), { headers: { "content-type": "application/json" } });
-});
+}
