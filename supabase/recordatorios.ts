@@ -3,7 +3,7 @@ import webpush from "npm:web-push@3.6.7";
 import { createClient } from "npm:@supabase/supabase-js@2.119.1";
 
 const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
-webpush.setVapidDetails("https://tatavzqz-cmyk.github.io/Caseritos-app/", Deno.env.get("VAPID_PUBLIC")!, Deno.env.get("VAPID_PRIVATE")!);
+webpush.setVapidDetails("https://tatavzqz-cmyk.github.io/CACERES-app/", Deno.env.get("VAPID_PUBLIC")!, Deno.env.get("VAPID_PRIVATE")!);
 
 const OFFSET_H = -3; // Mendoza (UTC-3)
 const WINDOW_MIN = 30; // si el cron se atrasa, igual avisa dentro de esta ventana

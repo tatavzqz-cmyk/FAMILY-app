@@ -1,4 +1,4 @@
--- Caseritos: revisa cada 5 minutos si hay recordatorios para mandar.
+-- CACERES: revisa cada 5 minutos si hay recordatorios para mandar.
 -- Pegalo en Supabase > SQL Editor y tocá "Run" (después de crear la función "recordatorios").
 create extension if not exists pg_cron;
 create extension if not exists pg_net;
