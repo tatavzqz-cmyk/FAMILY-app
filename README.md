@@ -1,4 +1,4 @@
-# Caseritos
+# CACERES
 
 App familiar de tareas diarias, menú semanal, lista de compras, tareas extra con estrellas y estadísticas.
 

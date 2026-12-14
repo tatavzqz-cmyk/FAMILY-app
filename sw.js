@@ -1,10 +1,10 @@
-// Caseritos: recibe los recordatorios y los muestra como notificación.
+// CACERES: recibe los recordatorios y los muestra como notificación.
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 self.addEventListener('push', e => {
   let d = {};
   try { d = e.data ? e.data.json() : {}; } catch (_) { d = { body: e.data && e.data.text() }; }
-  e.waitUntil(self.registration.showNotification(d.title || 'Caseritos', {
+  e.waitUntil(self.registration.showNotification(d.title || 'CACERES', {
     body: d.body || 'Tenés una tarea pendiente',
     icon: 'icon-192.png', badge: 'icon-192.png', tag: d.tag || 'caseritos', data: { url: d.url || './' }
   }));

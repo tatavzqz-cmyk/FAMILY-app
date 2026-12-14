@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Caseritos</title>
+<title>CACERES</title>
 <meta name="description" content="Tablero familiar de tareas diarias para chicos. Cada persona elige su nombre, ve sus tareas del día y las marca como hechas; las estrellas de la semana muestran el avance. Se pueden anotar tareas extra que ganan estrellas para un premio. También muestra el menú semanal de almuerzos y cenas, una vista de toda la familia y una lista de compras compartida. Los padres editan personas, tareas, días y menú con un PIN. Parecido a un cuadro de tareas de heladera con stickers.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Caseritos">
+<meta name="apple-mobile-web-app-title" content="CACERES">
 <meta name="theme-color" content="#ffe6d8">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -375,9 +375,9 @@ function renderBell(kid){const has=tasksFor(kid.id,today).some(t=>t.remind)||((c
   $('bellBtn').hidden=on}
 function b64u(s){const p='='.repeat((4-s.length%4)%4);const b=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(b,c=>c.charCodeAt(0))}
 $('bellBtn').addEventListener('click',async()=>{const kid=sel;if(!kid||kid==='__all'||!db)return;
-  if(db.demo){setStatus('En la demo no se pueden activar avisos. En Caseritos sí.');return}
+  if(db.demo){setStatus('En la demo no se pueden activar avisos. En CACERES sí.');return}
   const ios=/iphone|ipad/i.test(navigator.userAgent),standalone=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
-  if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window)){setStatus(ios&&!standalone?'Primero agregá Caseritos a la pantalla de inicio y abrila desde ahí.':'Este celu no permite avisos desde la app.');return}
+  if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window)){setStatus(ios&&!standalone?'Primero agregá CACERES a la pantalla de inicio y abrila desde ahí.':'Este celu no permite avisos desde la app.');return}
   try{const perm=await Notification.requestPermission();if(perm!=='granted'){setStatus('Para recibir avisos tenés que tocar "Permitir".');return}
     const reg=await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready;
     let sub=await reg.pushManager.getSubscription();if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(VAPID_PUBLIC)});
